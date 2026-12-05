@@ -1,31 +1,34 @@
-[data-ai-rtl="rtl"],
-[data-ai-rtl-draft="rtl"] > :is(textarea, [contenteditable="true"]) {
-  direction: rtl !important;
+[data-ai-rtl="rtl"], [data-ai-rtl-title="rtl"], [data-ai-rtl-draft="rtl"] > :is(textarea, [contenteditable="true"]) {
+  direction: rtl;
 }
 
-[data-ai-rtl="ltr"],
-[data-ai-rtl-draft="ltr"] > :is(textarea, [contenteditable="true"]) {
-  direction: ltr !important;
+[data-ai-rtl="ltr"], [data-ai-rtl-title="ltr"], [data-ai-rtl-draft="ltr"] > :is(textarea, [contenteditable="true"]) {
+  direction: ltr;
 }
 
-:is([data-ai-rtl="rtl"], [data-ai-rtl="ltr"]):not(td, th),
+[data-ai-rtl]:not(table, td, th, table[data-ai-rtl] :is(td, th) *),
+[data-ai-rtl-title],
 [data-ai-rtl-draft] > :is(textarea, [contenteditable="true"]) {
   text-align: start;
 }
 
-:is([data-ai-rtl="rtl"], [data-ai-rtl="ltr"]) {
+[data-ai-rtl]:not(table), [data-ai-rtl-title], [data-ai-rtl-draft] > :is(textarea, [contenteditable="true"]) {
+  /* A site's plaintext rule can ignore the direction selected for the paragraph. */
   unicode-bidi: isolate !important;
 }
 
-:where([data-ai-rtl="rtl"]) table:not([dir]) {
-  direction: ltr;
+table[data-ai-rtl="rtl"] { --rtl-cell-alignment: right; }
+table[data-ai-rtl="ltr"] { --rtl-cell-alignment: left; }
+
+:is(table[data-ai-rtl] > tr, table[data-ai-rtl] > :is(thead, tbody, tfoot) > tr)
+  > :is(th, td):not([align], [style*="text-align" i]) {
+  text-align: var(--rtl-cell-alignment);
 }
 
-:is(pre, code, kbd, samp, .katex, .katex-display, math, [role="math"], mjx-container) {
-  direction: ltr;
-  unicode-bidi: isolate;
+[data-ai-rtl-message] :is(pre, code, kbd, samp, .katex, .katex-display, .MathJax, math,
+  [role="math"], mjx-container, bdi[data-ai-rtl-technical]) {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
 }
 
-pre {
-  text-align: left;
-}
+[data-ai-rtl-message] pre { text-align: left; }

@@ -1,8 +1,37 @@
 {
   "manifest_version": 3,
   "name": "RTL for AI Chats",
-  "version": "1.0.0",
-  "description": "Fixes Hebrew and other right-to-left text direction in ChatGPT, Claude and Gemini. Runs locally, no permissions.",
+  "version": "1.2.1",
+  "description": "Fixes mixed Hebrew and English in chat messages, tables, and drafts. Runs locally, with optional access for each extra site.",
+  "homepage_url": "https://github.com/AsafC7/ai-chat-rtl",
+  "minimum_chrome_version": "112",
+  "incognito": "not_allowed",
+  "permissions": ["storage", "scripting"],
+  "optional_host_permissions": [
+    "https://claude.ai/*",
+    "https://gemini.google.com/*",
+    "https://notebooklm.google.com/*",
+    "https://www.perplexity.ai/*"
+  ],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "RTL • כיוון טקסט",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_ui": { "page": "setup.html", "open_in_tab": true },
+  "commands": {
+    "force-rtl": { "suggested_key": { "default": "Alt+Shift+1" }, "description": "Right to left (RTL) in this tab" },
+    "force-ltr": { "suggested_key": { "default": "Alt+Shift+2" }, "description": "Left to right (LTR) in this tab" },
+    "auto-direction": { "suggested_key": { "default": "Alt+Shift+3" }, "description": "Automatic direction in this tab" }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+  },
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
@@ -11,8 +40,8 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://chatgpt.com/*", "https://claude.ai/*", "https://gemini.google.com/*"],
-      "js": ["direction.js", "content.js"],
+      "matches": ["https://chatgpt.com/*"],
+      "js": ["sites.js", "direction.js", "technical.js", "content.js"],
       "css": ["style.css"],
       "run_at": "document_idle",
       "all_frames": false

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בחירת אתרים · Choose sites</title>
+<link rel="stylesheet" href="popup.css">
+<link rel="stylesheet" href="setup.css">
+<script src="sites.js" defer></script>
+<script src="setup.js" defer></script>
+<body>
+  <main>
+    <header>
+      <img src="icons/icon48.png" width="40" height="40" alt="">
+      <h1 id="heading">בחירת אתרים</h1>
+      <button id="language" type="button" lang="en" dir="ltr">English</button>
+    </header>
+    <p id="intro">בחרו איפה להפעיל תיקון כיוון טקסט.</p>
+    <form id="selection" aria-labelledby="heading">
+      <div id="sites"></div>
+      <p id="permission-note"></p>
+      <button id="save" type="submit" disabled>שמירת בחירה</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTL for Chats</title>
+<link rel="stylesheet" href="popup.css">
+<script src="sites.js" defer></script>
+<script src="popup.js" defer></script>
+<body>
+  <header>
+    <img src="icons/icon48.png" width="36" height="36" alt="">
+    <h1 id="title">כיוון טקסט בשיחות</h1>
+    <button type="button" id="language" lang="en" dir="ltr">English</button>
+  </header>
+  <main>
+    <p id="intro"></p>
+    <button type="button" id="setup"></button>
+    <section id="sites" aria-labelledby="title"></section>
+    <p id="status" role="status" aria-live="polite"></p>
+    <details>
+      <summary id="shortcuts"></summary>
+      <p id="shortcut-tip"></p>
+      <dl id="keys"></dl>
+    </details>
+    <details>
+      <summary id="privacy"></summary>
+      <p id="privacy-detail"></p>
+    </details>
+  </main>
+  <footer>
+    <a id="source" href="https://github.com/AsafC7/ai-chat-rtl" target="_blank" rel="noopener noreferrer"></a>
+    <a id="issues" href="https://github.com/AsafC7/ai-chat-rtl/issues" target="_blank" rel="noopener noreferrer"></a>
+    <a id="pulls" href="https://github.com/AsafC7/ai-chat-rtl/pulls" target="_blank" rel="noopener noreferrer"></a>
+  </footer>
+</body>
+</html>

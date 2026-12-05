@@ -1,0 +1,10 @@
+body { width: min(100%, 580px); margin: clamp(16px, 7vh, 70px) auto 0; padding: 16px; }
+main { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: clamp(16px, 5vw, 32px); }
+#intro { margin-block: 16px; }
+.site { cursor: pointer; min-height: 48px; gap: 12px; }
+.site input { width: 18px; height: 18px; accent-color: var(--focus); }
+.site-name { flex: 0 1 auto; }
+#permission-note { color: var(--muted); margin-block: 16px; }
+#save { color: var(--surface); background: var(--accent); border-color: var(--accent); padding: 8px 14px; }
+#save:disabled { opacity: .55; cursor: default; }
+#status { margin-block-end: 0; }

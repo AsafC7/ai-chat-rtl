@@ -1,51 +1,39 @@
-<div align="center">
-  <img src="icons/icon128.png" width="80" height="80" alt="">
-  <h1>RTL for AI Chats</h1>
-  <a href="https://github.com/AsafC7/ai-chat-rtl/actions/workflows/test.yml"><img src="https://github.com/AsafC7/ai-chat-rtl/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
+<div dir="rtl" lang="he">
+  <h1>כיוון טקסט בשיחות</h1>
+  <p>ההרחבה מסדרת עברית ואנגלית באותה שיחה. היא מזהה את כיוון הפסקאות בזמן כתיבת התשובה ומעדכנת את כיוון שדה ההקלדה. ב־<bdi>ChatGPT</bdi> היא מתאימה גם את כיוון כותרת השיחה.</p>
+  <ul>
+    <li>בטבלה בעברית העמודה הראשונה נמצאת מימין. באנגלית היא נמצאת משמאל. הכותרות מיושרות עם הערכים.</li>
+    <li>קוד, נוסחאות וערכים כמו <bdi><code>5′ → 3′</code></bdi> נשארים קריאים גם בתוך עברית.</li>
+    <li>לחצו על סמל ההרחבה כדי לבחור אוטומטי, מימין לשמאל, משמאל לימין או כבוי לכל אתר. באתר נוסף הדפדפן יבקש אישור גישה.</li>
+    <li>אפשר לשנות כיוון זמנית בלשונית עם מקשי הקיצור שמופיעים בהגדרות ההרחבה.</li>
+  </ul>
+  <h2>התקנה במחשב</h2>
+  <p>חלצו את חבילת ההתקנה. פתחו <bdi><code>chrome://extensions</code></bdi>, <bdi><code>brave://extensions</code></bdi> או <bdi><code>edge://extensions</code></bdi>. כבו עותק ישן אם הוא פעיל. הפעילו <bdi>Developer mode</bdi>, בחרו <bdi>Load unpacked</bdi> ואת התיקייה שבה נמצא <bdi><code>manifest.json</code></bdi>.</p>
+  <p>במסך הפתיחה בחרו באילו אתרים ההרחבה תפעל. הדפדפן יבקש אישור אחד לכל האתרים הנוספים שבחרתם. רעננו שיחות פתוחות לאחר השמירה. אפשר לחזור למסך דרך <bdi>בחירת אתרים</bdi> בתפריט ההרחבה.</p>
+  <h2>פרטיות ותרומה</h2>
+  <p>הטקסט מעובד בדפדפן. רק שפת הממשק והעדפות הכיוון נשמרות מקומית. <a href="PRIVACY.md">מדיניות פרטיות והרשאות</a> · <a href="SECURITY.md">דיווח אבטחה</a></p>
+  <p>נתקלתם בכיוון שגוי? <a href="https://github.com/AsafC7/ai-chat-rtl/issues">פתחו Issue</a> עם דוגמה שאפשר לפרסם. רוצים לתקן או להוסיף שיפור? <a href="https://github.com/AsafC7/ai-chat-rtl/pulls">שלחו Pull Request</a>.</p>
 </div>
 
-A Hebrew paragraph that opens with English can read left to right. This extension makes it read right to left.
+## RTL for Chats
 
-**Supported sites** · [ChatGPT](https://chatgpt.com/) · [Claude](https://claude.ai/) · [Gemini](https://gemini.google.com/)
+The extension keeps Hebrew and English readable in the same chat. It detects direction per paragraph as replies arrive and adjusts the draft as you type. In ChatGPT it also adjusts the conversation title.
 
-- Chooses a direction for each paragraph and updates the input box as you type.
-- Keeps code and math left to right and preserves table column order.
-- Detects Hebrew, Arabic, Persian, Syriac, Thaana, and N’Ko.
-
-## Privacy & security
-
-The extension requests no permissions. It reads text on the three supported sites and chooses a direction in your browser. It makes no network requests and does not store data or track you. GitHub Actions enforces the site and permission limits and scans the code for blocked APIs. [Direction logic](direction.js) · [Page integration](content.js)
+- Hebrew tables start on the right. English tables start on the left. Headers and values align.
+- Code, math, and notation such as `5′ → 3′` keep their reading order.
+- Click the toolbar icon to choose Automatic, Right to left, Left to right, or Off for a site. Grant access to an extra site only when you decide to use it.
+- The popup shows the shortcuts that change direction temporarily in the current tab.
 
 ## Install on desktop
 
-1. Download this repository as a ZIP and extract it.
-2. Open `chrome://extensions`, `brave://extensions`, or `edge://extensions`.
-3. If the previous version is active, turn it off. Enable **Developer mode**.
-4. Select **Load unpacked** and choose the folder that contains `manifest.json`.
-5. Refresh the chat tab.
+Extract the installation ZIP. Open `chrome://extensions`, `brave://extensions`, or `edge://extensions`. Disable an older copy if it is active. Turn on **Developer mode**, select **Load unpacked**, and choose the folder containing `manifest.json`.
 
-You can leave the extension unpinned. It has no toolbar button.
+On the setup page, choose the sites to enable. The browser asks once for the extra sites you select. Refresh open chats after saving. You can return to setup from **Choose sites** in the popup.
 
-## Quick test
+## Privacy and contributions
 
-Paste this line into the chat input and send it.
+Text stays in your browser. The extension saves only display preferences. [Privacy and permissions](PRIVACY.md) · [Security reporting](SECURITY.md)
 
-> <span dir="rtl">API Gateway מחזיר שגיאה רק אחרי שהחיבור נפתח (HTTP 502).</span>
+If text reads in the wrong direction, [open an issue](https://github.com/AsafC7/ai-chat-rtl/issues) with a sample you can share. If you have a fix, [send a pull request](https://github.com/AsafC7/ai-chat-rtl/pulls).
 
-The draft and sent message should both read right to left, with `API Gateway` at the right and `HTTP 502` near the left. Type an English draft to see the input switch back.
-
-## Limitations
-
-The extension uses a letter count to pick direction. Text with a similar number of letters from each script can go either way. It reads the text in standard HTML elements, so site redesigns rarely affect it.
-
-<div dir="rtl" lang="he">
-  <h2>בעברית</h2>
-  <p>התוסף מתאים את כיוון הקריאה של כל פסקה ואת כיוון שדה ההקלדה ב־<bdi>ChatGPT</bdi>, ב־<bdi>Claude</bdi> וב־<bdi>Gemini</bdi>. קוד ונוסחאות נשארים משמאל לימין, וסדר העמודות בטבלאות נשמר. התוסף פועל בדפדפן, בלי הרשאות, בלי לשלוח מידע ובלי לשמור אותו.</p>
-  <ol>
-    <li>הורידו את המאגר כקובץ <bdi>ZIP</bdi> וחלצו אותו.</li>
-    <li>פתחו את דף התוספים בדפדפן והפעילו <bdi>Developer mode</bdi>.</li>
-    <li>לחצו על <bdi>Load unpacked</bdi>, בחרו את התיקייה שמכילה את <bdi><code>manifest.json</code></bdi> ורעננו את עמוד השיחה.</li>
-  </ol>
-</div>
-
-License: MIT
+[MIT license](LICENSE)
